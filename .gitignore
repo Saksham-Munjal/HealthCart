@@ -1,0 +1,34 @@
+node_modules/
+build/
+dist/
+.env
+npm-debug.log*
+
+# Spring Boot / Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+node_modules/
+build/
+dist/
+.env
+npm-debug.log*
+
+# Spring Boot / Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.iml

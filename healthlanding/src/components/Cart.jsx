@@ -1,0 +1,65 @@
+import React, { useState, useEffect } from 'react';
+import { getCart, clearCart } from '../utils/auth';
+import { useNavigate } from 'react-router-dom';
+
+const Cart = () => {
+  const [cart, setCart] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    setCart(getCart());
+  }, []);
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  const handleCheckout = () => {
+    alert(`Proceeding to checkout for $${total.toFixed(2)}`);
+    clearCart();
+    setCart([]);
+    navigate('/products');
+  };
+
+  if (cart.length === 0) {
+    return (
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-8 text-gray-900">Shopping Cart</h2>
+          <p className="text-lg text-gray-600">Your cart is empty. <a href="/products" className="text-green-600 hover:underline">Start shopping</a></p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-4xl mx-auto px-4">
+        <h2 className="text-3xl font-bold mb-8 text-gray-900">Shopping Cart</h2>
+        <ul className="space-y-4 mb-8">
+          {cart.map((item, index) => (
+            <li key={index} className="flex justify-between items-center p-4 bg-white rounded-lg shadow-sm border">
+              <div>
+                <span className="font-medium text-gray-900">{item.name}</span>
+              </div>
+              <div className="text-right">
+                <p className="text-lg font-semibold text-green-600">${item.price}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="bg-white p-6 rounded-lg shadow-md border-t">
+          <div className="flex justify-between items-center mb-6">
+            <span className="text-xl font-semibold">Total: ${total.toFixed(2)}</span>
+          </div>
+          <button
+            onClick={handleCheckout}
+            className="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-semibold"
+          >
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Cart;
