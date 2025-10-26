@@ -1,27 +1,33 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import api from '../utils/api';  // Your Axios setup from earlier
+import { useNavigate, Link } from 'react-router-dom';
+import api from '../utils/api';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
+
     try {
       const res = await api.post('/auth/login', { username, password });
-      localStorage.setItem('token', res.data.token);  // Store token
-      localStorage.setItem('role', res.data.role);   // Store role
-      navigate('/');  // Go to home page
+
+      // Save role for Navbar UI
+      localStorage.setItem('role', res.data.role);
+
+  
+      window.dispatchEvent(new Event('roleUpdated'));
+
+      navigate('/'); // redirect after login
     } catch (err) {
       setError(err.response?.data?.msg || 'Login failed');
-      alert(error);  // Or handle UI error
     }
+
     setLoading(false);
   };
 
@@ -29,7 +35,9 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">Sign in to HealthCart</h2>
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            Sign in to HealthCart
+          </h2>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleLogin}>
           <div className="space-y-4">
@@ -59,6 +67,14 @@ const Login = () => {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+        <div className="text-center mt-4">
+          <p>
+            Don't have an account?{' '}
+            <Link to="/register" className="text-green-600 hover:underline">
+              Register here
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -12,9 +12,20 @@ const Cart = () => {
 
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
+
+  const handleRemoveItem = (cartId) => {
+    const updatedCart = cart.filter(item => item.cartId !== cartId);
+    localStorage.setItem('cart', JSON.stringify(updatedCart));
+
+
+    window.dispatchEvent(new Event('cartUpdated'));
+
+    setCart(updatedCart);
+  };
+
   const handleCheckout = () => {
     alert(`Proceeding to checkout for $${total.toFixed(2)}`);
-    clearCart();
+    clearCart(); 
     setCart([]);
     navigate('/products');
   };
@@ -24,7 +35,10 @@ const Cart = () => {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-8 text-gray-900">Shopping Cart</h2>
-          <p className="text-lg text-gray-600">Your cart is empty. <a href="/products" className="text-green-600 hover:underline">Start shopping</a></p>
+          <p className="text-lg text-gray-600">
+            Your cart is empty.{' '}
+            <a href="/products" className="text-green-600 hover:underline">Start shopping</a>
+          </p>
         </div>
       </section>
     );
@@ -34,18 +48,26 @@ const Cart = () => {
     <section className="py-16 bg-gray-50">
       <div className="max-w-4xl mx-auto px-4">
         <h2 className="text-3xl font-bold mb-8 text-gray-900">Shopping Cart</h2>
+
         <ul className="space-y-4 mb-8">
-          {cart.map((item, index) => (
-            <li key={index} className="flex justify-between items-center p-4 bg-white rounded-lg shadow-sm border">
+          {cart.map((item) => (
+            <li key={item.cartId} className="flex justify-between items-center p-4 bg-white rounded-lg shadow-sm border">
               <div>
                 <span className="font-medium text-gray-900">{item.name}</span>
               </div>
-              <div className="text-right">
+              <div className="flex items-center space-x-4">
                 <p className="text-lg font-semibold text-green-600">${item.price}</p>
+                <button
+                  onClick={() => handleRemoveItem(item.cartId)}
+                  className="text-red-600 hover:underline text-sm"
+                >
+                  Remove
+                </button>
               </div>
             </li>
           ))}
         </ul>
+
         <div className="bg-white p-6 rounded-lg shadow-md border-t">
           <div className="flex justify-between items-center mb-6">
             <span className="text-xl font-semibold">Total: ${total.toFixed(2)}</span>
