@@ -63,8 +63,14 @@ router.post('/login', async (req, res) => {
     // Generate token
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '24h' });
 
+    res.cookie('token', token, { 
+      httpOnly: true,
+       secure: process.env.NODE_ENV === 'production',
+      sameSite:'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+     });
+
     res.json({
-      token,
       role: user.role,
       msg: 'Login successful'
     });
@@ -74,4 +80,15 @@ router.post('/login', async (req, res) => {
   }
 });
 
-module.exports = router;  // Export the router
+
+router.post('/logout', (req, res) => {
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax'
+  });
+  res.json({ msg: 'Logged out successfully' });
+});
+
+
+module.exports = router;  
