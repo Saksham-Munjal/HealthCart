@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
   
 const api = axios.create({
@@ -8,6 +9,26 @@ const api = axios.create({
   },
   withCredentials: true,  
 });
+
+api.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+
+  (error) => {
+    const message = error.response?.data?.msg || 'Something went wrong!';
+    toast.error(`⚠️ ${message}`, {
+      position: 'top-center',
+      autoClose: 2000,
+      style: {
+        backgroundColor: '#dc2626', 
+        color: '#fff',
+        fontWeight: '600',
+      },
+    });
+    return Promise.reject(error);
+  }
+);
 
 
 

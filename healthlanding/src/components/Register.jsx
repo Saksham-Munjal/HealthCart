@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../utils/api';  // Your Axios setup
+import api from '../utils/api';  
+import { toast } from 'react-toastify';
 
 const Register = () => {
   const [username, setUsername] = useState('');
@@ -14,21 +15,23 @@ const Register = () => {
     setLoading(true);
     setError('');
     try {
-      const res = await api.post('/auth/register', { username, password });  // No role sent
+      const res = await api.post('/auth/register', { username, password });  
       localStorage.setItem('token', res.data.token);
-      localStorage.setItem('role', res.data.role);  // Backend will set default role
-      navigate('/login');  // Redirect to login after register
+      localStorage.setItem('role', res.data.role);  
+      toast.success('Registration successful! Redirecting to login...');
+        setTimeout(() => navigate('/login'), 1500);
     } catch (err) {
       setError(err.response?.data?.msg || 'Registration failed');
+      toast.error('Registration failed. Please try again.');
     }
     setLoading(false);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">Register for HealthCart</h2>
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">Register for HealthCart</h2>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleRegister}>
           <div className="space-y-4">
@@ -38,7 +41,7 @@ const Register = () => {
               placeholder="Username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500"
+              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
             <input
               type="password"
@@ -46,7 +49,7 @@ const Register = () => {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500"
+              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white  focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
           </div>
           {error && <p className="text-red-500 text-center">{error}</p>}

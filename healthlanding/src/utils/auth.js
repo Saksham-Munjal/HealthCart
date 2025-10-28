@@ -1,3 +1,5 @@
+import { toast } from "react-toastify";
+
 export const getRole = () => {
 
   return localStorage.getItem('role') || null;
@@ -14,6 +16,8 @@ export const logout = async () => {
     });
   } catch (err) {
     console.error('Logout failed:', err);
+    toast.error('Logout failed. Please try again.');
+    return;
   }
 
 
@@ -22,6 +26,7 @@ export const logout = async () => {
 
   window.dispatchEvent(new Event('cartUpdated'));
   window.location.href = '/login';
+
 };
 
 
@@ -32,9 +37,11 @@ export const addToCart = (product) => {
   const updatedCart = [...cart, { ...product, cartId: Date.now() }];
   localStorage.setItem('cart', JSON.stringify(updatedCart));
   window.dispatchEvent(new Event('cartUpdated'));
+  toast.success('Product added to cart');
 };
 
 export const clearCart = () => {
   localStorage.removeItem('cart');
   window.dispatchEvent(new Event('cartUpdated'));
+  toast.info('Cart cleared');
 };
