@@ -45,15 +45,15 @@ const Cart = () => {
   }
 
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-16 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-4xl mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-8 text-gray-900">Shopping Cart</h2>
+        <h2 className="text-3xl font-bold mb-8 text-gray-900  dark:text-white">Shopping Cart</h2>
 
         <ul className="space-y-4 mb-8">
           {cart.map((item) => (
-            <li key={item.cartId} className="flex justify-between items-center p-4 bg-white rounded-lg shadow-sm border">
+            <li key={item.cartId} className="flex justify-between items-center p-4 bg-gray-900 dark:bg-white rounded-lg shadow-sm border">
               <div>
-                <span className="font-medium text-gray-900">{item.name}</span>
+                <span className="font-medium text-white dark:text-gray-900">{item.name}</span>
               </div>
               <div className="flex items-center space-x-4">
                 <p className="text-lg font-semibold text-green-600">${item.price}</p>
@@ -61,16 +61,16 @@ const Cart = () => {
                   onClick={() => handleRemoveItem(item.cartId)}
                   className="text-red-600 hover:underline text-sm"
                 >
-                  Remove
+                  Discard
                 </button>
               </div>
             </li>
           ))}
         </ul>
 
-        <div className="bg-white p-6 rounded-lg shadow-md border-t">
+        <div className="bg-gray-900 dark:bg-white p-6 rounded-lg shadow-md border-t">
           <div className="flex justify-between items-center mb-6">
-            <span className="text-xl font-semibold">Total: ${total.toFixed(2)}</span>
+            <span className="text-xl font-semibold text-white dark:text-gray-900">Total: ${total.toFixed(2)}</span>
           </div>
           <button
             onClick={handleCheckout}

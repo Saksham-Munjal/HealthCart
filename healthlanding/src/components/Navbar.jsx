@@ -1,13 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getCart, logout } from '../utils/auth';
-import api from '../utils/api';
+import { toggleTheme,loadTheme} from '../utils/theme';
+import { ShoppingCart, Package, Home } from "lucide-react";
 
 const Navbar = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('role') || null);
   const [cartCount, setCartCount] = useState(getCart().length);
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    loadTheme();
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const handleToggle = () => {
+    toggleTheme();
+    setIsDark(document.documentElement.classList.contains("dark"));
+  };
 
 
   useEffect(() => {
@@ -38,29 +50,37 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <Link to="/" className="text-2xl font-bold text-green-600">HealthCart</Link>
+            <Link to="/" className="text-2xl font-bold text-green-600 dark:text-white   ">HealthCart</Link>
           </div>
 
           {/* Desktop menu */}
           <div className="hidden md:block">
             <div className="ml-4 flex items-center space-x-4">
+              <button onClick={handleToggle} className="text-gray-700 dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">{isDark ? "🌙" : "🌞"}</button>
               {userRole ? (
                 <>
-                  <Link to="/products" className="text-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md text-sm font-medium">Products</Link>
-                  <Link to="/cart" className="text-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md text-sm font-medium relative">
-                    Cart ({cartCount})
+                  <Link to="/products" className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                  <Package className="w-5 h-5" />
+                  <span>Products</span>
+                  </Link>
+                  <Link to="/cart" className= "flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium relative">
+                    <ShoppingCart className="w-5 h-5" />
+                    <span >Cart ({cartCount})</span>
                   </Link>
                   {userRole === 'admin' && (
-                    <Link to="/admin" className="text-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md text-sm font-medium">Admin Dashboard</Link>
+                    <Link to="/admin" className="text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                      Admin Dashboard</Link>
                   )}
-                  <button onClick={handleLogout} className="text-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md text-sm font-medium">Logout</button>
+                  <button onClick={handleLogout} className="text-gray-700  dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                    Logout</button>
                 </>
               ) : (
-                <Link to="/login" className="text-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md text-sm font-medium">Login</Link>
+                <Link to="/login" className="text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                  Login</Link>
               )}
             </div>
           </div>

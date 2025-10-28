@@ -17,7 +17,7 @@ const Login = () => {
     try {
       const res = await api.post('/auth/login', { username, password });
 
-      // Save role for Navbar UI
+
       localStorage.setItem('role', res.data.role);
 
   
@@ -32,10 +32,10 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
             Sign in to HealthCart
           </h2>
         </div>
@@ -47,7 +47,7 @@ const Login = () => {
               placeholder="Username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500"
+              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
             <input
               type="password"
@@ -55,7 +55,7 @@ const Login = () => {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500"
+              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
           </div>
           {error && <p className="text-red-500 text-center">{error}</p>}
@@ -67,7 +67,7 @@ const Login = () => {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <div className="text-center mt-4">
+        <div className="text-center mt-4 dark:text-white">
           <p>
             Don't have an account?{' '}
             <Link to="/register" className="text-green-600 hover:underline">

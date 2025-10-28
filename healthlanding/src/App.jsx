@@ -6,8 +6,18 @@ import Login from './components/Login';
 import Products from './components/Products';
 import Cart from './components/Cart';
 import AdminDashboard from './components/AdminDashboard';
+import Register from './components/Register';
+import ProductDetail from './components/ProductDetail';
+import { useEffect } from 'react';
+import { loadTheme } from './utils/theme';
+
 
 function App() {
+
+    useEffect(() => {
+    loadTheme();
+  }, []);
+
   return (
     <Router>
       <div className="App">
@@ -18,7 +28,9 @@ function App() {
           <Route path="/products" element={<Products />} /> 
           <Route path="/cart" element={<Cart />} />  
           <Route path="/admin" element={<AdminDashboard />} /> 
-          {/* 404 fallback */}
+          <Route path="/register" element={<Register />} />
+          <Route path ="/product/:id" element={<ProductDetail/>}/>
+         
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
               <div className="text-center">
