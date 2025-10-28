@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate,useLocation } from 'react-router-dom';
 import { getCart, logout } from '../utils/auth';
 import { toggleTheme,loadTheme} from '../utils/theme';
 import { ShoppingCart, Package, Home } from "lucide-react";
@@ -10,6 +10,11 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const [isDark, setIsDark] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setIsOpen(false); 
+  }, [location.pathname]);
 
   useEffect(() => {
     loadTheme();
@@ -87,7 +92,7 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
+            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -103,17 +108,28 @@ const Navbar = () => {
         {isOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                 <button onClick={handleToggle} className="text-gray-700 dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">{isDark ? "🌙" : "🌞"} Change theme</button>
               {userRole ? (
                 <>
-                  <Link to="/products" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Products</Link>
-                  <Link to="/cart" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Cart ({cartCount})</Link>
+                  <Link to="/products" className=" flex items-center gap-2  px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                   <Package className="w-5 h-5" />
+                   <span>Products</span>
+                  </Link>
+                  <Link to="/cart" className=" flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                  <ShoppingCart className="w-5 h-5" />
+                  <span>Cart ({cartCount})
+                    </span>
+                  </Link>
                   {userRole === 'admin' && (
-                    <Link to="/admin" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Admin Dashboard</Link>
+                    <Link to="/admin" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                      Admin Dashboard</Link>
                   )}
-                  <button onClick={handleLogout} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Logout</button>
+                  <button onClick={handleLogout} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                    Logout</button>
                 </>
               ) : (
-                <Link to="/login" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-200">Login</Link>
+                <Link to="/login" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                  Login</Link>
               )}
             </div>
           </div>

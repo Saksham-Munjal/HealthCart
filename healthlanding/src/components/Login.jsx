@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../utils/api';
+import { toast } from 'react-toastify';
 
 const Login = () => {
   const [username, setUsername] = useState('');
@@ -22,10 +23,12 @@ const Login = () => {
 
   
       window.dispatchEvent(new Event('roleUpdated'));
+      toast.success('Logged in  successfully!');
 
-      navigate('/'); // redirect after login
+      setTimeout(() => navigate('/'), 1000);
     } catch (err) {
       setError(err.response?.data?.msg || 'Login failed');
+      toast.error('Login failed. Please check your credentials.');
     }
 
     setLoading(false);
@@ -58,7 +61,7 @@ const Login = () => {
               className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
           </div>
-          {error && <p className="text-red-500 text-center">{error}</p>}
+        
           <button
             type="submit"
             disabled={loading}

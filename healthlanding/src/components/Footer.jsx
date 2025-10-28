@@ -25,7 +25,7 @@ const Footer = () => {
             <p className="text-white">Phone: +91 - 1111111111</p>
           </div>
         </div>
-        <div className="mt-8 border-t border-gray-700 pt-4 text-center">
+        <div className="mt-8 border-t border-white pt-4 text-center">
           <p className="text-white">&copy; 2025 HealthCart. All rights reserved.</p>
         </div>
       </div>

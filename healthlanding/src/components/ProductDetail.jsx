@@ -67,7 +67,7 @@ const ProductDetail = () => {
           ← Back to Products
         </button>
 
-        <div className="bg-white rounded-xl shadow-md overflow-hidden">
+        <div className="bg-white dark:bg-gray-300 rounded-xl shadow-md overflow-hidden">
      
           <div
             ref={zoomRef}

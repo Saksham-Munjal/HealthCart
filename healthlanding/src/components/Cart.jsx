@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getCart, clearCart } from '../utils/auth';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 const Cart = () => {
   const [cart, setCart] = useState([]);
@@ -21,10 +22,18 @@ const Cart = () => {
     window.dispatchEvent(new Event('cartUpdated'));
 
     setCart(updatedCart);
+
+    toast.info('Item removed from cart');
   };
 
   const handleCheckout = () => {
-    alert(`Proceeding to checkout for $${total.toFixed(2)}`);
+    if(cart.length === 0) {
+      toast.warn('Your cart is empty !');
+      return;
+    }
+
+    toast.success(`Proceeding to checkout for $${total.toFixed(2)}`);
+    
     clearCart(); 
     setCart([]);
     navigate('/products');
@@ -32,10 +41,10 @@ const Cart = () => {
 
   if (cart.length === 0) {
     return (
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-8 text-gray-900">Shopping Cart</h2>
-          <p className="text-lg text-gray-600">
+      <section className="py-16 bg-gray-50 dark:bg-gray-900 min-h-screen flex items-center">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">Shopping Cart</h2>
+          <p className="text-lg text-gray-600 dark:text-gray-300">
             Your cart is empty.{' '}
             <a href="/products" className="text-green-600 hover:underline">Start shopping</a>
           </p>
@@ -46,7 +55,7 @@ const Cart = () => {
 
   return (
     <section className="py-16 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto px-4">
+      <div className="max-w-4xl mx-auto px-4 ">
         <h2 className="text-3xl font-bold mb-8 text-gray-900  dark:text-white">Shopping Cart</h2>
 
         <ul className="space-y-4 mb-8">
