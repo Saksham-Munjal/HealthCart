@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getCart, clearCart } from '../utils/auth';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import axios from 'axios';
 
 const Cart = () => {
   const [cart, setCart] = useState([]);
@@ -31,12 +32,36 @@ const Cart = () => {
       toast.warn('Your cart is empty !');
       return;
     }
+    try {
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+
+    const response =  axios.post(
+      "http://localhost:8080/api/orders",
+      {
+        items: cart.map((item) => ({
+          productId: item._id,
+          name: item.name,
+          price: item.price,
+          quantity: 1,
+        })),
+        total,
+      },
+      {
+        withCredentials: true, 
+      }
+    );
 
     toast.success(`Proceeding to checkout for $${total.toFixed(2)}`);
     
     clearCart(); 
     setCart([]);
     navigate('/products');
+  }
+  catch (err) {
+    console.error("Checkout error:", err.response?.data || err.message);
+    toast.error(err.response?.data?.msg || "Failed to place order");
+  }
   };
 
   if (cart.length === 0) {

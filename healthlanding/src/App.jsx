@@ -13,6 +13,7 @@ import Register from './components/Register';
 import ProductDetail from './components/ProductDetail';
 import { useEffect } from 'react';
 import { loadTheme } from './utils/theme';
+import AdminOrders from './components/AdminOrders';
 
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
           <Route path="/admin" element={<AdminDashboard />} /> 
           <Route path="/register" element={<Register />} />
           <Route path ="/product/:id" element={<ProductDetail/>}/>
+          <Route path="/admin/orders" element={<AdminOrders />} />
          
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center bg-gray-50">

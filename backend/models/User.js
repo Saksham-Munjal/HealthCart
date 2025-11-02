@@ -42,4 +42,4 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
 };
 
 // Export model
-module.exports = mongoose.model('User ', userSchema);  // 'User ' (no space)
+module.exports = mongoose.model('User', userSchema);  
