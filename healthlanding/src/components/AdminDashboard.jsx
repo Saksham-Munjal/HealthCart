@@ -24,8 +24,10 @@ const AdminDashboard = () => {
           <div className="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-md">
             <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Manage Products</h3>
             <p className="text-gray-600  dark:text-white mb-4">Add, edit, or delete products.</p>
-            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
-              Add New Product
+            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+              onClick={() => navigate('/admin/products')}>
+              
+              Go to Products
             </button>
           
           </div>
@@ -42,6 +44,7 @@ const AdminDashboard = () => {
             <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">User  Management</h3>
             <p className="text-gray-600 dark:text-white mb-4">Manage user roles and accounts.</p>
             <button className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+              
               Manage Users
             </button>
             
