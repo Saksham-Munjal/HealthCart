@@ -14,6 +14,8 @@ import ProductDetail from './components/ProductDetail';
 import { useEffect } from 'react';
 import { loadTheme } from './utils/theme';
 import AdminOrders from './components/AdminOrders';
+import AdminProducts from './components/AdminProducts';
+import AdminUsers from './components/AdminUsers';
 
 
 function App() {
@@ -35,11 +37,13 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path ="/product/:id" element={<ProductDetail/>}/>
           <Route path="/admin/orders" element={<AdminOrders />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/users" element={<AdminUsers/>} />
          
           <Route path="*" element={
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+            <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">Page Not Found</h2>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Page Not Found</h2>
                 <a href="/" className="text-green-600 hover:underline">Go Home</a>
               </div>
             </div>
