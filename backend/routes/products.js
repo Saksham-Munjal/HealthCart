@@ -14,7 +14,13 @@ router.get( '/', async (req, res) => {
 });
 
 router.post( '/', auth, adminAuth, async (req, res) => {
+
+    console.log("🟢 Product add request received");
+    console.log("📦 Request body:", req.body);
+    console.log("👤 User:", req.user);
     try{
+
+        
         const product = new Product(req.body);
         await product.save();
         res.json({product , msg: 'Product added successfully' });
@@ -29,6 +35,9 @@ router.delete( '/:id', auth, adminAuth, async (req, res) => {
         const product = await Product.findByIdAndDelete(req.params.id);
         if(!product){
             return res.status(404).json({ message: 'Product not found' });
+        }
+        else{
+            res.json({ msg: 'Product deleted successfully' });
         }
     }
         catch(err){
