@@ -43,5 +43,5 @@ export const addToCart = (product) => {
 export const clearCart = () => {
   localStorage.removeItem('cart');
   window.dispatchEvent(new Event('cartUpdated'));
-  toast.info('Cart cleared');
+  
 };

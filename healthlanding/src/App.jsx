@@ -16,6 +16,7 @@ import { loadTheme } from './utils/theme';
 import AdminOrders from './components/AdminOrders';
 import AdminProducts from './components/AdminProducts';
 import AdminUsers from './components/AdminUsers';
+import UserOrders from './components/UserOrders';
 
 
 function App() {
@@ -39,6 +40,7 @@ function App() {
           <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/users" element={<AdminUsers/>} />
+          <Route path="/my-orders" element={<UserOrders />} />
          
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">

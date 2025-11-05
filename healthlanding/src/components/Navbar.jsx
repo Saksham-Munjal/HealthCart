@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate,useLocation } from 'react-router-dom';
 import { getCart, logout } from '../utils/auth';
 import { toggleTheme,loadTheme} from '../utils/theme';
-import { ShoppingCart, Package, Home } from "lucide-react";
+import { ShoppingCart, Package, Home , LogOut,LogIn} from "lucide-react";
 
 const Navbar = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('role') || null);
@@ -72,20 +72,36 @@ const Navbar = () => {
                   <Package className="w-5 h-5" />
                   <span>Products</span>
                   </Link>
+
                   <Link to="/cart" className= "flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium relative">
                     <ShoppingCart className="w-5 h-5" />
                     <span >Cart ({cartCount})</span>
+                    </Link>
+
+                    <Link
+                    to="/my-orders"
+                    className="flex items-center gap-2 text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium"
+                    >
+                  <Home className="w-5 h-5" />
+                  <span>My Orders</span>
                   </Link>
+                  
                   {userRole === 'admin' && (
-                    <Link to="/admin" className="text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
-                      Admin Dashboard</Link>
+                    <Link to="/admin" className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                      Admin Dashboard
+                      </Link>
                   )}
-                  <button onClick={handleLogout} className="text-gray-700  dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
-                    Logout</button>
+                  <button onClick={handleLogout} className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium"
+                  >
+                    <LogOut className="w-5 h-5" />
+                    <span>Logout</span>
+                    </button>
                 </>
               ) : (
-                <Link to="/login" className="text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
-                  Login</Link>
+                <Link to="/login" className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                  <LogIn className="w-5 h-5" />
+                  <span>Login</span>
+                  </Link>
               )}
             </div>
           </div>
@@ -115,21 +131,36 @@ const Navbar = () => {
                    <Package className="w-5 h-5" />
                    <span>Products</span>
                   </Link>
+
                   <Link to="/cart" className=" flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
                   <ShoppingCart className="w-5 h-5" />
                   <span>Cart ({cartCount})
                     </span>
                   </Link>
+
+                <Link
+                 to="/my-orders"
+                className="flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-green-400"
+                >
+                 <Home className="w-5 h-5" />
+                <span>My Orders</span>
+                </Link>
+
                   {userRole === 'admin' && (
                     <Link to="/admin" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
                       Admin Dashboard</Link>
                   )}
-                  <button onClick={handleLogout} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
-                    Logout</button>
+                  <button onClick={handleLogout} className=" flex items-center gap-2 
+                   px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                    <LogOut className="w-5 h-5 inline-block mr-2" />
+                    <span>Logout</span>
+                    </button>
                 </>
               ) : (
-                <Link to="/login" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
-                  Login</Link>
+                <Link to="/login" className="flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                  <LogIn className="w-5 h-5 inline-block mr-2" />
+                  <span>Login</span>
+                  </Link>
               )}
             </div>
           </div>
