@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate,useLocation } from 'react-router-dom';
 import { getCart, logout } from '../utils/auth';
 import { toggleTheme,loadTheme} from '../utils/theme';
-import { ShoppingCart, Package, Home , LogOut,LogIn} from "lucide-react";
+import { ShoppingCart, Package, Home , LogOut,LogIn, User} from "lucide-react";
 
 const Navbar = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('role') || null);
+  const [username, setUsername] = useState(localStorage.getItem('username') || '');
   const [cartCount, setCartCount] = useState(getCart().length);
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
@@ -29,12 +30,16 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleRoleUpdate = () => {
-      setUserRole(localStorage.getItem('role'));
-    };
-    window.addEventListener('roleUpdated', handleRoleUpdate);
-
-    return () => window.removeEventListener('roleUpdated', handleRoleUpdate);
-  }, []);
+  setUserRole(localStorage.getItem('role'));
+    setUsername(localStorage.getItem('username') || '');
+  };
+  window.addEventListener('roleUpdated', handleRoleUpdate);
+  window.addEventListener('userUpdated', handleRoleUpdate);
+  return () => {
+    window.removeEventListener('roleUpdated', handleRoleUpdate);
+    window.removeEventListener('userUpdated', handleRoleUpdate);
+  };
+}, []);
 
 
   useEffect(() => {
@@ -91,6 +96,17 @@ const Navbar = () => {
                       Admin Dashboard
                       </Link>
                   )}
+                 
+                 {username && (
+                 <span
+                 className="text-gray-700 dark:text-white px-3 py-2 text-sm font-medium max-w-[120px] truncate"
+                 title={username} 
+                  >
+                👤 {username.length > 12 ? username.slice(0, 12) + "…" : username}
+                  </span>
+               )}
+
+
                   <button onClick={handleLogout} className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium"
                   >
                     <LogOut className="w-5 h-5" />
@@ -150,6 +166,18 @@ const Navbar = () => {
                     <Link to="/admin" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
                       Admin Dashboard</Link>
                   )}
+
+                  
+                 {username && (
+                 <span
+                 className="text-gray-700 dark:text-white px-3 py-2 text-sm font-medium max-w-[120px] truncate"
+                 title={username} 
+             >
+            👤 {username.length > 12 ? username.slice(0, 12) + "…" : username}
+                  </span>
+                  )}
+
+
                   <button onClick={handleLogout} className=" flex items-center gap-2 
                    px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
                     <LogOut className="w-5 h-5 inline-block mr-2" />

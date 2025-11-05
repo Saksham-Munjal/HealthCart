@@ -21,8 +21,11 @@ const Login = () => {
 
       localStorage.setItem('role', res.data.role);
 
+      localStorage.setItem("username", res.data.username);
+
   
       window.dispatchEvent(new Event('roleUpdated'));
+      window.dispatchEvent(new Event('userUpdated'));
       toast.success('Logged in  successfully!');
 
       setTimeout(() => navigate('/'), 1000);
