@@ -70,7 +70,8 @@ if(loading){
                  {users.length === 0 ? (
           <p className="text-gray-900 dark:text-white">No users found.</p>
         ) : (
-          <div className="overflow-x-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+          <>
+          <div className=" hidden md:block overflow-x-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
             <table className="w-full text-left text-gray-900 dark:text-white">
               <thead>
                 <tr className="border-b border-gray-300 dark:border-gray-700">
@@ -85,11 +86,11 @@ if(loading){
                   <tr
                     key={user._id} className="border-b border-gray-200 dark:border-gray-700">
                     <td className="py-3 px-4">{user.username}</td>
-                    <td className="py-3 px-4">{user.role}</td>
+                    <td className="py-3 px-4 capitalize">{user.role}</td>
                     <td className="py-3 px-4">
                         {new Date(user.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 flex flex-wrap gap-2">
                       <button
                       onClick={() => handleDeleteUser(user._id)}
                         className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300"
@@ -110,6 +111,53 @@ if(loading){
               </tbody>
             </table>
           </div>
+
+
+          
+
+          {/*mobile menu*/}
+        
+          
+          <div className="md:hidden space-y-4">
+            {users.map((user) => (
+              <div
+                key={user._id}  
+                className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md dark:border-gray-700"
+                >
+                  <div className="flex justify-between items-center mb-2">
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                      {user.username}
+                    </h3>
+                    <span className={`px-2 py-1 rounded-full text-sm font-medium 
+                      ${user.role === 'admin'
+                       ? 'bg-green-100 text-green-800' 
+                       : 'bg-gray-100 text-gray-800'}`}>
+                      {user.role}
+                    </span>
+                  </div>
+               <p className="text-sm text-gray-500 dark:text-white mb-4">
+                        joined on {new Date(user.createdAt).toLocaleDateString()}
+               </p>
+               <div className="flex gap-2">
+                  <button
+                    onClick={() => handleDeleteUser(user._id)}
+                    className="flex-1 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300 text-center"
+                  >
+                    Delete User
+                  </button>
+                  {user.role !== 'admin' && (
+                  <button
+                    onClick={() => handlePromoteUser(user._id)} 
+                    className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 text-center"
+                  >
+                    Promote to Admin  
+                  </button>
+                  )}
+               </div>
+              </div>
+            ))}
+            </div>
+           </>
         )} 
         </div>
     </section>
