@@ -1,6 +1,7 @@
 import React, { use } from 'react'
 import axios from 'axios'
 import { useEffect, useState } from 'react'
+import { toast } from 'react-toastify';
 
 
 function AdminOrders() {
@@ -21,6 +22,25 @@ function AdminOrders() {
     fetchOrders();
   }, []);
 
+  const handleStatusChange = async (orderId, newStatus) => {
+    try {
+      const res = await axios.put(`http://localhost:8080/api/orders/${orderId}/status`,
+        { status: newStatus },
+        { withCredentials: true }
+      );
+      toast.success(res.data.msg);
+      setOrders((prevOrders) =>
+        prevOrders.map((order) =>
+          order._id === orderId ? { ...order, status: newStatus } : order
+        )
+      );
+    }
+    catch (err) {
+      console.error("Error updating order status:", err.response?.data || err);
+      toast.error("Failed to update order status");
+    }
+  };
+
 
     return (
         <section className="py-16 bg-gray-50 dark:bg-gray-900 min-h-screen">
@@ -35,7 +55,20 @@ function AdminOrders() {
 </p>
 
                         <p className="text-gray-600 dark:text-gray-300 mb-2">Total: ${order.total.toFixed(2)}</p>
-                        <p className="text-gray-600 dark:text-gray-300 mb-4">Status: {order.status}</p>
+                        <p className="text-gray-600 dark:text-gray-300 mb-4">
+                          Status:
+                        <select
+                            value={order.status}
+                            onChange={(e) => handleStatusChange(order._id,e.target.value)}
+                            className="ml-2 p-1 border border-gray-300 rounded-md px-2 py-1 text-sm dark:bg-gray-700 dark:text-white"
+                            >
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                            </select>
+                        </p>
                         <h4 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Items:</h4>
                         <ul className="list-disc list-inside">
                             {order.items.map((item, index)  => (

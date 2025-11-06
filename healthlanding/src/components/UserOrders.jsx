@@ -36,6 +36,27 @@ function UserOrders() {
         );
     }   
 
+    const handleCancel = async (orderId) => {
+         if (!window.confirm("Are you sure you want to cancel this order?")) return;
+        try {
+            const res = await axios.put(
+                `http://localhost:8080/api/orders/${orderId}/cancel`, 
+                {}, 
+                    { 
+                withCredentials: true 
+            });
+            toast.success(res.data.msg);
+            setOrders((prevOrders) =>
+                prevOrders.map((order) =>
+                    order._id === orderId ? { ...order, status: 'cancelled' } : order
+                )
+            );
+        } catch (error) {
+            console.error("Error cancelling order:", error);
+            toast.error("Failed to cancel order. Please try again later.");
+        }
+    };
+
 
   return (
     <section className="py-16 bg-gray-50 dark:bg-gray-900 min-h-screen">
@@ -68,12 +89,14 @@ function UserOrders() {
                              className={`${
                              order.status === "Delivered"
                              ? "text-green-600"
+
                             : order.status === "Cancelled"
                              ? "text-red-600"
+
                              : "text-yellow-500"
                              } font-medium`}
                              >
-                            {order.status}
+                           {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                             </span>
                                 </p>
 
@@ -92,6 +115,15 @@ function UserOrders() {
                                     </li>
                                 ))}
                             </ul>
+                            {order.status === "pending" && (
+                                
+                                <button
+                                onClick={() => handleCancel(order._id)}
+                                 className="mt-5 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 font-medium ">
+                                    Cancel Order
+                                </button>
+                                
+                            )}
                         </div>
                     ))
                 )}  
