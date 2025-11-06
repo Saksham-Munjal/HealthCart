@@ -46,4 +46,42 @@ router.get('/', auth, async (req, res) => {
     }
 });
 
+router.put('/:id/status', auth, async (req, res) => {
+    try{
+        const { status } = req.body;
+        const validStatuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
+
+        if(!validStatuses.includes(status)){
+            return res.status(400).json({ message: 'Invalid status value' });
+        }
+        const order = await Order.findById(req.params.id);
+        if(!order){
+            return res.status(404).json({ message: 'Order not found' });
+        }
+        order.status = status;
+        await order.save();
+        res.json({  msg: `Order status updated to ${status}`, order });
+    }catch(err){
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
+router.put('/:id/cancel', auth, async (req, res) => {
+    try{
+        const order = await Order.findOne({ _id: req.params.id, userId: req.user._id });
+        if(!order){
+            return res.status(404).json({ message: 'Order not found' });
+        }
+       if(order.status!=='pending' ){
+            return res.status(400).json({ message: 'Only pending orders can be cancelled' });
+        }
+        order.status = 'cancelled';
+        await order.save();
+        res.json({ msg: 'Order cancelled successfully', order });
+    }catch(err){
+        res.status(500).json({ message: 'Server Error' });
+       }
+    });
+        
+
 module.exports = router;
