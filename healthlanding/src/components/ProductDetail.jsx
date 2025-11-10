@@ -52,6 +52,10 @@ const ProductDetail = () => {
     fetchProduct();
   }, [id]);
 
+    const handleRequestQuote = () => {
+    navigate("/quote", { state: { product } });
+  };
+
   if (loading) return <p>Loading product...</p>;
   if (error) return <p>Error: {error}</p>;
   if (!product) return <p>No product found</p>;
@@ -101,17 +105,10 @@ const ProductDetail = () => {
             {/* Action Buttons */}
             <div className="flex gap-4">
               <button
-                onClick={() => addToCart(product)}
+                onClick={handleRequestQuote}
                 className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
               >
-                Add to Cart
-              </button>
-
-              <button
-                onClick={handleViewCart}
-                className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
-              >
-                View Cart
+                RequestQuote
               </button>
             </div>
           </div>

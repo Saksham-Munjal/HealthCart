@@ -29,6 +29,11 @@ const Products = () => {
     navigate(`/product/${product._id}`);
   };
 
+  const handleRequestQuote = (product) => {
+    navigate(`/quote`, { state: { product } });
+    toast.info(`Requesting quote for ${product.name}`);
+  }
+
   if (loading) return <p>Loading products...</p>;
   if (error) return <p>Error: {error}</p>;
 
@@ -50,10 +55,10 @@ const Products = () => {
                 <h3 className="text-xl font-semibold mb-2 text-gray-900">{product.name}</h3>
                 <p className="text-2xl font-bold text-green-600 mb-4">${product.price}</p>
                 <button
-                  onClick={() => addToCart(product)}
+                  onClick={() => handleRequestQuote(product)}
                   className="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
                 >
-                  Add to Cart
+                  Request Quote
                 </button>
               </div>
             </div>
