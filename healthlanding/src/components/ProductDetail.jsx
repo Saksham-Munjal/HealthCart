@@ -108,7 +108,7 @@ const ProductDetail = () => {
                 onClick={handleRequestQuote}
                 className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
               >
-                RequestQuote
+                Request Quote
               </button>
             </div>
           </div>

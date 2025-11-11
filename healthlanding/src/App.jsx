@@ -17,6 +17,8 @@ import AdminOrders from './components/AdminOrders';
 import AdminProducts from './components/AdminProducts';
 import AdminUsers from './components/AdminUsers';
 import UserOrders from './components/UserOrders';
+import QuoteRequest from './components/QuoteRequest';
+import AdminQuotes from './components/AdminQuotes';
 
 
 function App() {
@@ -41,6 +43,9 @@ function App() {
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/users" element={<AdminUsers/>} />
           <Route path="/my-orders" element={<UserOrders />} />
+          <Route path="/quote" element={<QuoteRequest />} />
+          <Route path="/admin/quotes" element={<AdminQuotes />} />
+        
          
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
@@ -53,8 +58,8 @@ function App() {
         </Routes>
 
       <ToastContainer
-          position="top-center"
-          autoClose={3000}
+          position="top-left"
+          autoClose={2000}
           hideProgressBar={false}
           newestOnTop={false}
           closeOnClick
