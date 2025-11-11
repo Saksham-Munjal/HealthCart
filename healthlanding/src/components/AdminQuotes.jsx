@@ -20,6 +20,7 @@ function AdminQuotes() {
         }
         finally {
             console.log("Fetch quotes attempt finished.");
+            setLoading(false);
         }   
     };
 
@@ -68,6 +69,7 @@ function AdminQuotes() {
        </div>
        );
     }
+ 
 
     return (
         <section className="py-16 bg-gray-50 dark:bg-gray-900 min-h-screen">
@@ -81,7 +83,9 @@ function AdminQuotes() {
                     >No quote requests found.
                     </p>
                 ) : (
-                    <div className="overflow-x-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
+                    <>
+                    {/*Desktop View*/}
+                    <div className=" hidden md:block overflow-x-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md">
                         <table className="w-full text-left text-gray-900 dark:text-white">
                             <thead>
                                 <tr className="border-b border-gray-300 dark:border-gray-700">
@@ -104,9 +108,9 @@ function AdminQuotes() {
                                         <td className="py-2 px-4 ">
                                             <span
                                                 className={`px-2 py-1 rounded-full text-sm font-semibold ${
-                                                    quote.status === 'Pending'
+                                                    quote.status === 'pending'
                                                         ? 'bg-yellow-200 text-yellow-800'
-                                                        : quote.status === 'Approved'
+                                                        : quote.status === 'approved'
                                                         ? 'bg-green-200 text-green-800'
                                                         : 'bg-red-200 text-red-800'
                                                 }`}
@@ -114,7 +118,8 @@ function AdminQuotes() {
                                                 {quote.status.charAt(0).toUpperCase() + quote.status.slice(1)}
                                             </span>
                                         </td>
-                                        <td className="py-2 px-4  flex wrap gap-2">
+                                        <td className="py-2 px-4  flex justify-end gap-2">
+                                            {quote.status === "pending" && (
                                             <button
                                                 onClick={() =>
                                                     handleStatusChange(quote._id, "approved" )}
@@ -122,6 +127,7 @@ function AdminQuotes() {
                                                     >
                                                         Mark Approved
                                                     </button>
+                                            )}
                                                      <button
                                             onClick={() => handleDelete(quote._id)}
                                         className="bg-red-600 text-white px-3 py-1 rounded-md hover:bg-red-700"
@@ -134,9 +140,66 @@ function AdminQuotes() {
                                 </tbody>
                                 </table>
                                 </div>
-                            )}
-                            </div>
-                            </section>
+
+                            {/*Mobile Card View*/}  
+                            <div className="md:hidden space-y-4">
+                            {quotes.map((quote) => (
+                            <div
+                            key={quote._id}
+                            className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md"
+                            >
+                               <div className="flex justify-between items-center mb-2">
+                               <h3
+                               className="text-lg font-semibold text-gray-900 dark:text-white">
+                                {quote.name}
+                               </h3>
+                                <span
+                                                className={`px-2 py-1 rounded-full text-sm font-semibold ${
+                                                    quote.status === 'pending'
+                                                        ? 'bg-yellow-200 text-yellow-800'
+                                                        : quote.status === 'approved'
+                                                        ? 'bg-green-200 text-green-800'
+                                                        : 'bg-red-200 text-red-800'
+                                                }`}
+                                            >
+                                                {quote.status.charAt(0).toUpperCase() + quote.status.slice(1)}
+                                            </span>
+                                            </div>
+
+                                            <p className="text-sm text-gray-700 dark:text-gray-300 mb-1">
+                                            <strong>Company:</strong>  {quote.company || "N/A"}
+                                            </p>
+
+                                             <p className="text-sm text-gray-700 dark:text-gray-300 mb-1">
+                                            <strong>Quantity:</strong>  {quote.quantity }
+                                            </p>
+
+                                             <p className="text-sm text-gray-700 dark:text-gray-300 mb-1">
+                                            <strong>Message:</strong>  {quote.message || "-"}
+                                            </p>
+
+                                            <div className="flex flex-wrap gap-2">
+                                                {quote.status === "pending" && (
+                                                    <button
+                                                    onClick={()=> handleStatusChange(quote._id, "approved")}
+                                                    className="flex-1 bg-green-600 text-white px-3 py-2 rounded-lg hover:bg-green-700 transition text-center">
+                                                        Approve 
+                                                    </button>
+                                                )}
+                                                 <button
+                                                    onClick={() => handleDelete(quote._id)}
+                                                        className="flex-1 bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700 transition text-center"
+                                                        >
+                                                         Delete
+                                                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        </div>
+    </section>  
     );
 }
 export default AdminQuotes;
