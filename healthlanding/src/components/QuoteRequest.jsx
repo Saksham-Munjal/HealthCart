@@ -55,7 +55,7 @@ function QuoteRequest({ productId, productName }) {
                     value={formData.name}
                     onChange={handleChange} 
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
+                    className="w-full px-4 py-2 border border-gray-300 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
             </div>
             <div className="mb-4">
@@ -67,7 +67,7 @@ function QuoteRequest({ productId, productName }) {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
+                    className="w-full px-4 py-2 border border-gray-300 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
             </div>
             <div className="mb-4">
@@ -78,7 +78,7 @@ function QuoteRequest({ productId, productName }) {
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
+                    className="w-full px-4 py-2 border dark:text-white border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
             </div>
             <div className="mb-4">
@@ -90,7 +90,7 @@ function QuoteRequest({ productId, productName }) {
                     value={formData.quantity}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
+                    className="w-full px-4 py-2 border border-gray-300  dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
             </div>
             <div className="mb-6">
@@ -101,7 +101,7 @@ function QuoteRequest({ productId, productName }) {
                     value={formData.message}
                     onChange={handleChange}
                     rows="4"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" 
+                    className="w-full px-4 py-2 border border-gray-300  dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" 
                 ></textarea>
             </div>
             <button
