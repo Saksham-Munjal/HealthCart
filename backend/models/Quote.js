@@ -7,14 +7,15 @@ const quoteSchema = new mongoose.Schema({
     quantity : { type: Number, required: true },
     message : { type: String },
     product:{
-        name: { type: String, required: true },
+        _id: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true},
+         name: { type: String, required: true },
         price: Number, 
         image: String,
-        productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true}
+        description: String,
     },
     status:{
         type: String,
-        enum: ['pending', 'replied'],
+        enum: ['pending', 'approved'],
         default: 'pending'}
 },
      { timestamps: true });

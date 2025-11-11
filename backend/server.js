@@ -26,6 +26,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/users', require('./routes/user'));
+app.use('/api/quotes', require('./routes/quoteRoutes'));
 
 app.get('/', (req, res) => res.json({ message: 'HealthCart Backend Running! 🚀' }));
 
