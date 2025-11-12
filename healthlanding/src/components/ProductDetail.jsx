@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../utils/api';
-import { addToCart } from '../utils/auth';
+// import { addToCart } from '../utils/auth';
 
 const ProductDetail = () => {
   const { id } = useParams(); 
@@ -15,7 +15,7 @@ const ProductDetail = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [backgroundPosition, setBackgroundPosition] = useState('center');
 
-  const handleViewCart = () => navigate('/cart');
+  // const handleViewCart = () => navigate('/cart');
 
   const handleMouseMove = (e) => {
     const { left, top, width, height } = zoomRef.current.getBoundingClientRect();
@@ -71,7 +71,7 @@ const ProductDetail = () => {
           ← Back to Products
         </button>
 
-        <div className="bg-white dark:bg-gray-300 rounded-xl shadow-md overflow-hidden">
+        <div className="bg-white dark:bg-gray-700 rounded-xl shadow-md overflow-hidden">
      
           <div
             ref={zoomRef}
@@ -96,7 +96,7 @@ const ProductDetail = () => {
 
           {/* Product Info */}
           <div className="p-8">
-            <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
+            <h1 className="text-3xl dark:text-white font-bold mb-4">{product.name}</h1>
             <p className="text-2xl font-bold text-green-600 mb-4">
               ${product.price}
             </p>
@@ -109,6 +109,14 @@ const ProductDetail = () => {
                 className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
               >
                 Request Quote
+              </button>
+
+              <button
+              onClick={()=>
+                navigate("/quote-request", {state: {product} })
+              }
+              className="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 font-medium ">
+                Bulk Order
               </button>
             </div>
           </div>
