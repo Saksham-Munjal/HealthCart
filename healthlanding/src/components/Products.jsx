@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';  
 import api from '../utils/api';
-import { addToCart } from '../utils/auth';
+// import { addToCart } from '../utils/auth';
 import { toast } from 'react-toastify';
 
 const Products = () => {
@@ -41,24 +41,32 @@ const Products = () => {
     <section className="py-16 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-center mb-12 dark:text-white">Featured Products</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="space-y-8">
           {products.map((product) => (
-            <div key={product._id} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
+            <div key={product._id} className="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md hover:shadow-lg transition border border-gray-200 dark:border-gray-700 flex gap-5">
               <img 
                 src={product.image} 
                 alt={product.name} 
-                className="w-full h-48 object-cover cursor-pointer" 
+                className="w-48 h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition duration-300" 
                 onClick={() => handleImageClick(product)}  
                 onError={(e) => { e.target.src = 'https://via.placeholder.com/300x200?text=Image+Not+Found'; }}
               />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold mb-2 text-gray-900">{product.name}</h3>
-                <p className="text-2xl font-bold text-green-600 mb-4">${product.price}</p>
+              <div className="flex-1 ">
+                <div>
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white cursor-pointer hover:text-green-600">
+                  {product.name}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 mt-2 text-lg  leading-relaxed">
+            {product.description || "High-quality product available for bulk orders."}
+          </p>
+                <p className="text-green-600 font-semibold text-xl mt-3">
+                  ${product.price}
+                  </p>
+                  </div>
+
                 <button
                   onClick={() => handleRequestQuote(product)}
-                  className="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
-                >
-                  Request Quote
+                  className="mt-4 w-full sm:w-auto bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">
+                    Request Quote
                 </button>
               </div>
             </div>

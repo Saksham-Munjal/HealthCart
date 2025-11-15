@@ -113,9 +113,9 @@ const ProductDetail = () => {
 
               <button
               onClick={()=>
-                navigate("/quote-request", {state: {product} })
+                navigate("/bulk-order", {state: {product} })
               }
-              className="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 font-medium ">
+              className="flex-1 bg-red-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 font-medium ">
                 Bulk Order
               </button>
             </div>
