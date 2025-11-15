@@ -20,6 +20,7 @@ import UserOrders from './components/UserOrders';
 import QuoteRequest from './components/QuoteRequest';
 import AdminQuotes from './components/AdminQuotes';
 import BulkOrder from './components/BulkOrder';
+import About from './components/About';
 
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
           <Route path="/quote" element={<QuoteRequest />} />
           <Route path="/admin/quotes" element={<AdminQuotes />} />
           <Route path="/bulk-order" element={<BulkOrder />} />
+          <Route path="/about" element={<About />} />
          
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
