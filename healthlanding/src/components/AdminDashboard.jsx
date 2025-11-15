@@ -33,12 +33,14 @@ const AdminDashboard = () => {
           
           </div>
           <div className="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-md">
-            <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">View Orders</h3>
-            <p className="text-gray-600  dark:text-white mb-4">Monitor and update order status.</p>
-            <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300"
-              onClick={() => navigate('/admin/orders')}>
-              View All Orders
-            </button>
+            <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Manage Quotes</h3>
+            <p className="text-gray-600  dark:text-white mb-4">Monitor and update quotes.</p>
+             <button
+            onClick={() => navigate('/admin/quotes')}
+            className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+              >
+               Manage Quotes
+</button>
             
           </div>
           <div className="  bg-white  dark:bg-gray-700 p-6 rounded-xl shadow-md ">
@@ -50,12 +52,7 @@ const AdminDashboard = () => {
               Manage Users
             </button>
 
-            <button
-            onClick={() => navigate('/admin/quotes')}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300"
-              >
-               Manage Quotes
-</button>
+           
             
           </div>
         </div>

@@ -50,10 +50,28 @@ return (
                     </p>
                 </div>
 
-
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md text-center">
+                    <Leaf className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                    <h3 className="font-bold text-xl mb-2 text-gray-900 dark:text-white">
+                        Eco-Friendly
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-300">
+                        Sustainable designs and environment-friendly materials.
+                    </p>
+                </div>
+                <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md text-center">
+                    <HeartHandshake className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                    <h3 className="font-bold text-xl mb-2 text-gray-900 dark:text-white">
+                         Customer First
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-300">
+                         Support and service you can count on, every step of your journey.
+                    </p>
+                </div>
             </div>
+
         </div>
     </section>
-)
-}
+);
+};
 export default About;
