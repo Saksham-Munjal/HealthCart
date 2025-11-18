@@ -22,26 +22,26 @@ export const logout = async () => {
 
 
   localStorage.removeItem('role');
-  // localStorage.removeItem('cart');
+  localStorage.removeItem('cart');
 
-  // window.dispatchEvent(new Event('cartUpdated'));
+  window.dispatchEvent(new Event('cartUpdated'));
   window.location.href = '/login';
 
 };
 
 
-// export const getCart = () => JSON.parse(localStorage.getItem('cart') || '[]');
+export const getCart = () => JSON.parse(localStorage.getItem('cart') || '[]');
 
-// export const addToCart = (product) => {
-//   const cart = getCart();
-//   const updatedCart = [...cart, { ...product, cartId: Date.now() }];
-//   localStorage.setItem('cart', JSON.stringify(updatedCart));
-//   window.dispatchEvent(new Event('cartUpdated'));
-//   toast.success('Product added to cart');
-// };
+export const addToCart = (product) => {
+  const cart = getCart();
+  const updatedCart = [...cart, { ...product, cartId: Date.now() }];
+  localStorage.setItem('cart', JSON.stringify(updatedCart));
+  window.dispatchEvent(new Event('cartUpdated'));
+  toast.success('Product added to cart');
+};
 
-// export const clearCart = () => {
-//   localStorage.removeItem('cart');
-//   window.dispatchEvent(new Event('cartUpdated'));
+export const clearCart = () => {
+  localStorage.removeItem('cart');
+  window.dispatchEvent(new Event('cartUpdated'));
   
-// };
+};

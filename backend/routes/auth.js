@@ -9,15 +9,14 @@ router.post('/register', async (req, res) => {
   try {
     const { username, password, role } = req.body;
 
-    // Validation
-    if (!username || !password) {
-      return res.status(400).json({ msg: 'Username and password required' });
+    if (!password || password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters long" });
     }
 
     // Check if user exists
     let user = await User.findOne({ username });
     if (user) {
-      return res.status(400).json({ msg: 'User  already exists' });
+      return res.status(400).json({ message: 'User  already exists' });
     }
 
     // Create user
@@ -30,11 +29,11 @@ router.post('/register', async (req, res) => {
     res.json({
       token,
       role: user.role,
-      msg: 'User  registered successfully'
+      message: 'User  registered successfully'
     });
   } catch (error) {
     console.error('Register Error:', error.message);  // Debug log
-    res.status(500).json({ msg: 'Server error' });
+    res.status(500).json({ message: 'Server error' });
   }
 });
 
@@ -45,19 +44,19 @@ router.post('/login', async (req, res) => {
 
     // Validation
     if (!username || !password) {
-      return res.status(400).json({ msg: 'Username and password required' });
+      return res.status(400).json({ message: 'Username and password required' });
     }
 
     // Find user
     const user = await User.findOne({ username });
     if (!user) {
-      return res.status(400).json({ msg: 'Invalid credentials' });
+      return res.status(400).json({ message: 'Invalid credentials' });
     }
 
     // Check password
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
-      return res.status(400).json({ msg: 'Invalid credentials' });
+      return res.status(400).json({ message: 'Invalid credentials' });
     }
 
     // Generate token
@@ -73,11 +72,11 @@ router.post('/login', async (req, res) => {
     res.json({
       role: user.role,
       username: user.username, 
-      msg: 'Login successful'
+      message: 'Login successful'
     });
   } catch (error) {
     console.error('Login Error:', error.message);
-    res.status(500).json({ msg: 'Server error' });
+    res.status(500).json({ message: 'Server error' });
   }
 });
 
@@ -88,7 +87,7 @@ router.post('/logout', (req, res) => {
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax'
   });
-  res.json({ msg: 'Logged out successfully' });
+  res.json({ message: 'Logged out successfully' });
 });
 
 

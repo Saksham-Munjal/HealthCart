@@ -100,7 +100,9 @@ const ProductDetail = () => {
             <p className="text-2xl font-bold text-green-600 mb-4">
               ${product.price}
             </p>
-            <p className="text-gray-700 mb-6">{product.description}</p>
+             <p className="text-gray-600 dark:text-gray-300 mt-2 text-lg  leading-relaxed">
+            {product.description || "High-quality product available for bulk orders."}
+          </p>
 
             {/* Action Buttons */}
             <div className="flex gap-4">

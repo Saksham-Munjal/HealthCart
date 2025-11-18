@@ -7,7 +7,7 @@ import Navbar from './components/Navbar';
 import LandingPage from './components/LandingPage';
 import Login from './components/Login';
 import Products from './components/Products';
-// import Cart from './components/Cart';
+import Cart from './components/Cart';
 import AdminDashboard from './components/AdminDashboard';
 import Register from './components/Register';
 import ProductDetail from './components/ProductDetail';
@@ -16,12 +16,13 @@ import { loadTheme } from './utils/theme';
 import AdminOrders from './components/AdminOrders';
 import AdminProducts from './components/AdminProducts';
 import AdminUsers from './components/AdminUsers';
-// import UserOrders from './components/UserOrders';
+import UserOrders from './components/UserOrders';
 import QuoteRequest from './components/QuoteRequest';
 import AdminQuotes from './components/AdminQuotes';
 import BulkOrder from './components/BulkOrder';
 import About from './components/About';
 import PrivacyPolicy from './components/PrivacyPolicy';
+import Contact from './components/Contact';
 
 
 function App() {
@@ -44,12 +45,14 @@ function App() {
           <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/users" element={<AdminUsers/>} />
-          {/* <Route path="/my-orders" element={<UserOrders />} /> */}
+          <Route path="/my-orders" element={<UserOrders />} />
           <Route path="/quote" element={<QuoteRequest />} />
           <Route path="/admin/quotes" element={<AdminQuotes />} />
           <Route path="/bulk-order" element={<BulkOrder />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/contact" element={<Contact />} />
+
          
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">

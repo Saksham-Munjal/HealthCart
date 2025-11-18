@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate,useLocation } from 'react-router-dom';
-import {  logout } from '../utils/auth';
+import {  logout,getCart } from '../utils/auth';
 import { toggleTheme,loadTheme} from '../utils/theme';
-import { ShoppingCart, Package, Home , LogOut,LogIn, User} from "lucide-react";
+import {  Package,  LogOut,LogIn,  Building2,ShoppingCart,Home} from "lucide-react";
 
 const Navbar = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('role') || null);
   const [username, setUsername] = useState(localStorage.getItem('username') || '');
-  // const [cartCount, setCartCount] = useState(getCart().length);
+  const [cartCount, setCartCount] = useState(getCart().length);
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const [isDark, setIsDark] = useState(false);
@@ -42,16 +42,16 @@ const Navbar = () => {
 }, []);
 
 
-  // useEffect(() => {
-  //   const updateCartCount = () => setCartCount(getCart().length);
-  //   window.addEventListener('storage', updateCartCount);
-  //   window.addEventListener('cartUpdated', updateCartCount);
+  useEffect(() => {
+    const updateCartCount = () => setCartCount(getCart().length);
+    window.addEventListener('storage', updateCartCount);
+    window.addEventListener('cartUpdated', updateCartCount);
 
-  //   return () => {
-  //     window.removeEventListener('storage', updateCartCount);
-  //     window.removeEventListener('cartUpdated', updateCartCount);
-  //   };
-  // }, []);
+    return () => {
+      window.removeEventListener('storage', updateCartCount);
+      window.removeEventListener('cartUpdated', updateCartCount);
+    };
+  }, []);
 
   const handleLogout = async () => {
     await logout(); 
@@ -73,23 +73,28 @@ const Navbar = () => {
               <button onClick={handleToggle} className="text-gray-700 dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">{isDark ? "🌙" : "🌞"}</button>
               {userRole ? (
                 <>
+                <Link to="/about" className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
+                 <Building2 className="w-5 h-5" />
+                  <span>About</span>
+                </Link>
+
                   <Link to="/products" className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
                   <Package className="w-5 h-5" />
                   <span>Products</span>
                   </Link>
 
-                  {/* <Link to="/cart" className= "flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium relative">
+                  <Link to="/cart" className= "flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium relative">
                     <ShoppingCart className="w-5 h-5" />
                     <span >Cart ({cartCount})</span>
-                    </Link> */}
+                    </Link> 
 
-                    {/* <Link
+                    <Link
                     to="/my-orders"
                     className="flex items-center gap-2 text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium"
                     >
                   <Home className="w-5 h-5" />
                   <span>My Orders</span>
-                  </Link> */}
+                  </Link> 
                   
                   {userRole === 'admin' && (
                     <Link to="/admin" className="flex items-center gap-2 text-gray-700  dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">
@@ -143,24 +148,29 @@ const Navbar = () => {
                  <button onClick={handleToggle} className="text-gray-700 dark:text-white hover:bg-gray-200  dark:hover:bg-green-400 px-3 py-2 rounded-md text-sm font-medium">{isDark ? "🌙" : "🌞"} Change theme</button>
               {userRole ? (
                 <>
+                 <Link to="/about" className="flex items-center gap-2  px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                 <Building2 className="w-5 h-5" />
+                  <span>About</span>
+                </Link>
+
                   <Link to="/products" className=" flex items-center gap-2  px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
                    <Package className="w-5 h-5" />
                    <span>Products</span>
                   </Link>
 
-                  {/* <Link to="/cart" className=" flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
+                  <Link to="/cart" className=" flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">
                   <ShoppingCart className="w-5 h-5" />
                   <span>Cart ({cartCount})
                     </span>
-                  </Link> */}
+                  </Link> 
 
-                {/* <Link
+                 <Link
                  to="/my-orders"
                 className="flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-green-400"
                 >
                  <Home className="w-5 h-5" />
                 <span>My Orders</span>
-                </Link> */}
+                </Link> 
 
                   {userRole === 'admin' && (
                     <Link to="/admin" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-white hover:bg-gray-200">

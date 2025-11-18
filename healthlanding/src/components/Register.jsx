@@ -14,15 +14,23 @@ const Register = () => {
     e.preventDefault();
     setLoading(true);
     setError('');
+
+    if (password.length < 6) {
+      toast.error("Password must be at least 6 characters long");
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await api.post('/auth/register', { username, password });  
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('role', res.data.role);  
-      toast.success('Registration successful! Redirecting to login...');
+      toast.success(res.data.message || 'Registration successful!');
         setTimeout(() => navigate('/login'), 1500);
     } catch (err) {
-      setError(err.response?.data?.msg || 'Registration failed');
-      toast.error('Registration failed. Please try again.');
+       const backendMessage =
+        err.response?.data?.message || 'Registration failed. Please try again.';
+        toast.error(backendMessage);
     }
     setLoading(false);
   };

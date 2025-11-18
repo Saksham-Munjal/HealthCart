@@ -26,11 +26,13 @@ const Login = () => {
   
       window.dispatchEvent(new Event('roleUpdated'));
       window.dispatchEvent(new Event('userUpdated'));
-      toast.success('Logged in  successfully!');
 
-      setTimeout(() => navigate('/'), 1000);
+      toast.success(res.data.message||'Logged in  successfully!');
+
+      setTimeout(() => navigate('/'), 700);
+      
     } catch (err) {
-      setError(err.response?.data?.msg || 'Login failed');
+      setError(err.response?.data?.message || 'Login failed');
       toast.error('Login failed. Please check your credentials.');
     }
 

@@ -16,10 +16,10 @@ api.interceptors.response.use(
   },
 
   (error) => {
-    const message = error.response?.data?.msg || 'Something went wrong!';
+    const message = error.response?.data?.message || 'Something went wrong!';
     toast.error(`⚠️ ${message}`, {
       position: 'top-center',
-      autoClose: 2000,
+      autoClose: 1000,
       style: {
         backgroundColor: '#dc2626', 
         color: '#fff',

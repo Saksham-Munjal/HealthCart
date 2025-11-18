@@ -17,13 +17,20 @@ const Footer = () => {
               <li><Link to="/products" className="text-white dark:hover:text-green-500">Products</Link></li>
               <li><Link to="/login" className="text-white dark:hover:text-green-500">Login</Link></li>
               <li><Link to="/register" className="text-white dark:hover:text-green-500">Register</Link></li>
-              <li><Link to="/about" className="dark:hover:text-green-500">About Us</Link></li>
+        
             </ul>
           </div>
-          <div>
-            <p className="text-white">Email: support@healthcart.com</p>
-            <p className="text-white">Phone: +91 - 1111111111</p>
+          <div className='mt-2'>
+             <h3 className="text-lg font-semibold mb-4 ml-1.5">Support</h3>
+            <Link
+            to="/contact"
+            className="text-white  dark:hover:text-green-600  hover:text-white px-3 py-2 "
+>
+             Contact
+            </Link> 
+            <div className='mt-2'>
             <Link to="/privacy-policy" className="dark:hover:text-green-500">Privacy Policy</Link>
+            </div>
           </div>
         </div>
         <div className="mt-8 border-t border-white pt-4 text-center">
