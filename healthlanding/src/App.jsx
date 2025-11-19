@@ -40,6 +40,7 @@ function App() {
           <Route path="/login" element={<Login />} />  
           <Route path="/products" element={<Products />} />  
           <Route path="/admin" element={<AdminDashboard />} /> 
+          <Route path="/cart" element={<Cart />} /> 
           <Route path="/register" element={<Register />} />
           <Route path ="/product/:id" element={<ProductDetail/>}/>
           <Route path="/admin/orders" element={<AdminOrders />} />

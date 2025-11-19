@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../utils/api';
-// import { addToCart } from '../utils/auth';
+import { addToCart } from '../utils/auth';
 
 const ProductDetail = () => {
   const { id } = useParams(); 
@@ -15,7 +15,6 @@ const ProductDetail = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [backgroundPosition, setBackgroundPosition] = useState('center');
 
-  // const handleViewCart = () => navigate('/cart');
 
   const handleMouseMove = (e) => {
     const { left, top, width, height } = zoomRef.current.getBoundingClientRect();
@@ -105,7 +104,21 @@ const ProductDetail = () => {
           </p>
 
             {/* Action Buttons */}
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4 mt-2">
+              <button
+            onClick={()=> addToCart(product)}
+             className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition"
+            >
+            Add to Cart
+           </button>
+
+           <button
+            onClick={() => navigate('/cart')}
+            className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-800 transition"
+              >
+            View Cart
+            </button>
+
               <button
                 onClick={handleRequestQuote}
                 className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-medium"

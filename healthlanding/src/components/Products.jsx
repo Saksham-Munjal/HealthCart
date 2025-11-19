@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';  
 import api from '../utils/api';
-// import { addToCart } from '../utils/auth';
+import { addToCart } from '../utils/auth';
 import { toast } from 'react-toastify';
 
 const Products = () => {
@@ -63,11 +63,19 @@ const Products = () => {
                   </p>
                   </div>
 
+              <div className="flex gap-2 mt-4">
                 <button
                   onClick={() => handleRequestQuote(product)}
                   className="mt-4 w-full sm:w-auto bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">
                     Request Quote
                 </button>
+
+                <button 
+                onClick={()=> addToCart(product)}
+                className='mt-4 w-full sm:w-auto bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition'>
+                  Add to Cart
+                </button>
+                </div>
               </div>
             </div>
           ))}
