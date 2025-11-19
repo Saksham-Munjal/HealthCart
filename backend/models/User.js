@@ -18,7 +18,9 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: ['user', 'admin'],
     default: 'user'
-  }
+  },
+  resetPasswordToken: { type: String },
+resetPasswordExpires: { type: Date },
   // No email field – username only for auth
 }, { timestamps: true });
 
@@ -41,5 +43,5 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
-// Export model
+
 module.exports = mongoose.model('User', userSchema);  

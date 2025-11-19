@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const User = require('../models/User');  // Path to User model
+const User = require('../models/User');  
 
 // Register Route
 router.post('/register', async (req, res) => {
@@ -88,6 +88,38 @@ router.post('/logout', (req, res) => {
     sameSite: 'lax'
   });
   res.json({ message: 'Logged out successfully' });
+});
+
+router.post('/forgot-password', async (req, res) => {
+  try {
+    const { username } = req.body;
+
+    if (!username) {
+      return res.status(400).json({ message: "Username is required" });
+    }
+
+    const user = await User.findOne({ username });
+    if (!user) {
+      return res.status(400).json({ message: "User not found" });
+    }
+    const resetToken = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "15m" }
+    );
+
+    user.resetToken = resetToken;
+    user.resetTokenExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
+    await user.save();
+    console.log("PASSWORD RESET LINK:");
+    console.log(`http://localhost:5173/reset-password/${resetToken}`);
+
+    res.json({ message: "Password reset link sent to your email (simulated)" });
+
+  } catch (error) {
+    console.error("Forgot Password Error:", error.message);
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 

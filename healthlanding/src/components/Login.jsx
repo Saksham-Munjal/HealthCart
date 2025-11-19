@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../utils/api';
 import { toast } from 'react-toastify';
+import { Eye,EyeOff } from 'lucide-react';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
@@ -57,14 +59,26 @@ const Login = () => {
               onChange={(e) => setUsername(e.target.value)}
               className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
+            <div className='relative'>
             <input
-              type="password"
+               type={showPassword ? 'text' : 'password'}
               required
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
+            <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-3 flex items-center text-gray-500"
+              >
+                {showPassword ?  (
+                <EyeOff size={20} />
+                ):(
+                  <Eye size={20} />)}
+              </button>
+</div>
           </div>
         
           <button
