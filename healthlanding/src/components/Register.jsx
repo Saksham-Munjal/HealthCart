@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate ,Link} from 'react-router-dom';
 import api from '../utils/api';  
 import { toast } from 'react-toastify';
+import { Eye,EyeOff } from 'lucide-react';
 
 const Register = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -22,11 +25,14 @@ const Register = () => {
     }
 
     try {
-      const res = await api.post('/auth/register', { username, password });  
+      const res = await api.post('/auth/register', { username, email,password });  
+
       localStorage.setItem('token', res.data.token);
-      localStorage.setItem('role', res.data.role);  
+      localStorage.setItem('role', res.data.role); 
+
       toast.success(res.data.message || 'Registration successful!');
         setTimeout(() => navigate('/login'), 1500);
+
     } catch (err) {
        const backendMessage =
         err.response?.data?.message || 'Registration failed. Please try again.';
@@ -52,13 +58,37 @@ const Register = () => {
               className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
             <input
-              type="password"
+            type="email"
+            required
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
+          />
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
               required
-              placeholder="Password"
+              placeholder="Create a Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white  focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
+            <span>
+            <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-3 cursor-pointer text-gray-600 dark:text-gray-300 text-lg"
+                title="Show / Hide Password"
+              >
+                {showPassword ?  (
+                <EyeOff size={20} />
+                ):(
+                  <Eye size={20} />)}
+              </button>
+              </span>
+
+            </div>
           </div>
           {error && <p className="text-red-500 text-center">{error}</p>}
           <button

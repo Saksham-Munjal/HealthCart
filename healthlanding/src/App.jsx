@@ -23,6 +23,8 @@ import BulkOrder from './components/BulkOrder';
 import About from './components/About';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import Contact from './components/Contact';
+import ForgotPassword from './components/ForgotPassword';
+import ResetPassword from './components/ResetPassword';
 
 
 function App() {
@@ -53,6 +55,9 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
+
 
          
           <Route path="*" element={

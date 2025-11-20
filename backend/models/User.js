@@ -9,6 +9,13 @@ const userSchema = new mongoose.Schema({
     trim: true,
     lowercase: true
   },
+  email: {
+    type: String,
+    required: [true, 'Email is required'],
+    unique: true,
+    trim: true,
+    lowercase: true
+  },
   password: {
     type: String,
     required: [true, 'Password is required'],
@@ -19,8 +26,8 @@ const userSchema = new mongoose.Schema({
     enum: ['user', 'admin'],
     default: 'user'
   },
-  resetPasswordToken: { type: String },
-resetPasswordExpires: { type: Date },
+  resetToken: { type: String },
+resetTokenExpire: { type: Date },
   // No email field – username only for auth
 }, { timestamps: true });
 

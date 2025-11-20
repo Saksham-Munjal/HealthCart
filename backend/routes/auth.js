@@ -7,10 +7,16 @@ const User = require('../models/User');
 // Register Route
 router.post('/register', async (req, res) => {
   try {
-    const { username, password, role } = req.body;
+    const { username, email,password, role } = req.body;
 
+    if (!email) return res.status(400).json({ message: "Email is required" });
     if (!password || password.length < 6) {
       return res.status(400).json({ message: "Password must be at least 6 characters long" });
+    }
+
+     let emailExists = await User.findOne({ email });
+    if (emailExists) {
+      return res.status(400).json({ message: "Email already registered" });
     }
 
     // Check if user exists
@@ -20,7 +26,7 @@ router.post('/register', async (req, res) => {
     }
 
     // Create user
-    user = new User({ username, password, role: role || 'user' });
+    user = new User({ username,email, password, role: role || 'user' });
     await user.save();
 
     // Generate token
@@ -40,15 +46,16 @@ router.post('/register', async (req, res) => {
 // Login Route
 router.post('/login', async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { identifier, password } = req.body;
 
     // Validation
-    if (!username || !password) {
-      return res.status(400).json({ message: 'Username and password required' });
+    if (!identifier || !password) {
+      return res.status(400).json({ message: 'Username/Email and password required' });
     }
 
-    // Find user
-    const user = await User.findOne({ username });
+    const isEmail = identifier.includes("@");
+    const user = await User.findOne(isEmail ? { email: identifier } : { username: identifier });
+
     if (!user) {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
@@ -72,6 +79,7 @@ router.post('/login', async (req, res) => {
     res.json({
       role: user.role,
       username: user.username, 
+      email: user.email,
       message: 'Login successful'
     });
   } catch (error) {
@@ -90,17 +98,18 @@ router.post('/logout', (req, res) => {
   res.json({ message: 'Logged out successfully' });
 });
 
+
 router.post('/forgot-password', async (req, res) => {
   try {
-    const { username } = req.body;
+    const { email } = req.body;
 
-    if (!username) {
-      return res.status(400).json({ message: "Username is required" });
+    if (!email) {
+      return res.status(400).json({ message: "Email is required" });
     }
 
-    const user = await User.findOne({ username });
+    const user = await User.findOne({ email });
     if (!user) {
-      return res.status(400).json({ message: "User not found" });
+      return res.status(400).json({ message: "User is  not found with this email" });
     }
     const resetToken = jwt.sign(
       { id: user._id },
@@ -122,5 +131,40 @@ router.post('/forgot-password', async (req, res) => {
   }
 });
 
+
+router.post('/reset-password/:token', async(req,res) =>
+{
+  try{
+    const resetToken = req.params.token;
+    const {password} = req.body;
+    
+    if (!password || password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters long" });
+    }
+    let decoded;
+    try {
+      decoded = jwt.verify(resetToken, process.env.JWT_SECRET);
+    } catch (err) {
+      return res.status(400).json({ message: "Invalid or expired token" });
+    }
+    
+    const user = await User.findById(decoded.id);
+
+    if (!user || user.resetToken !== resetToken || user.resetTokenExpire < Date.now()) {
+      return res.status(400).json({ message: "Token expired or invalid" });
+    }
+    user.password = password;
+    user.resetToken = undefined;
+    user.resetTokenExpire = undefined;
+    await user.save();
+    
+     res.json({ message: "Password reset successful" });
+
+  } catch (error) {
+    console.error("Reset Password Error:", error.message);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+  
 
 module.exports = router;  
