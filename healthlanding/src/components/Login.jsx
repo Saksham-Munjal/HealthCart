@@ -4,8 +4,10 @@ import api from '../utils/api';
 import { toast } from 'react-toastify';
 import { Eye,EyeOff } from 'lucide-react';
 
+
 const Login = () => {
   const [username, setUsername] = useState('');
+  const[identifier, setIdentifier]= useState("");
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -18,12 +20,13 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await api.post('/auth/login', { username, password });
+      const res = await api.post('/auth/login', { identifier, password });
 
 
       localStorage.setItem('role', res.data.role);
 
       localStorage.setItem("username", res.data.username);
+      localStorage.setItem('email', res.data.email);
 
   
       window.dispatchEvent(new Event('roleUpdated'));
@@ -54,11 +57,11 @@ const Login = () => {
             <input
               type="text"
               required
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
-            />
+              placeholder=" Email or Username"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              className="w-full p-3 border rounded-md dark:bg-gray-700 dark:text-white"
+              />
             <div className='relative'>
             <input
                type={showPassword ? 'text' : 'password'}
@@ -68,17 +71,26 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)}
               className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 dark:text-white focus:outline-none focus:ring-green-500 focus:border-green-500"
             />
+            <span>
             <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-3 flex items-center text-gray-500"
+                className="absolute right-3 top-3 cursor-pointer text-gray-600 dark:text-gray-300 text-lg"
+                title="Show / Hide Password"
               >
                 {showPassword ?  (
                 <EyeOff size={20} />
                 ):(
                   <Eye size={20} />)}
               </button>
-</div>
+              </span>
+              <div className="text-right mt-2">
+               <Link to="/forgot-password" 
+               className="text-green-600 hover:underline">
+                Forgot Password?
+               </Link>
+            </div>
+          </div>
           </div>
         
           <button
@@ -89,6 +101,7 @@ const Login = () => {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
         <div className="text-center mt-4 dark:text-white">
           <p>
             Don't have an account?{' '}
