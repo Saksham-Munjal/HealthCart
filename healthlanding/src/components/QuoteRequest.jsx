@@ -42,7 +42,7 @@ function QuoteRequest({ productId, productName }) {
   return (
   <section className="py-16 bg-gray-50 dark:bg-gray-900 min-h-screen">
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-3xl font-bold text-center mb-8 dark:text-white">
+      <h2 className="text-3xl font-bold text-center mb-15 dark:text-white ">
         Request a Quote for {product.name || productName}
         </h2>
         <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-md">

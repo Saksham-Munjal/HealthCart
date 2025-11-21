@@ -2,17 +2,35 @@ const express = require('express');
 const router = express.Router();
 const { auth,adminAuth} = require('../middleware/Auth');
 const Quote = require('../models/Quote');
+const transporter = require("../utils/mailer");
 
 router.post('/', auth, async (req, res) => {
     try{
         console.log('Received Quote Request:', req.body);
-        console.log('Quote Request Body:', req.body);   
-        console.log('User ID from Auth Middleware:', req.user.id);
-
 
         const quote = new Quote(req.body);
         await quote.save();
-        res.json({ quote, msg: 'Quote request submitted successfully' });
+
+        await transporter.sendMail({
+            from: "HealthyWeb <munjalsaksham18@gmail.com>",
+            to: req.body.email, 
+            subject: "Quote Request Received",
+            html: `
+                <h2>Hi ${req.body.name},</h2>
+                <p>Your quote request has been received successfully.</p>
+
+                <h3>Quote Details:</h3>
+                <p><strong>Product:</strong> ${req.body.product?.name}</p>
+                <p><strong>Quantity:</strong> ${req.body.quantity}</p>
+                <p><strong>Message:</strong> ${req.body.message}</p>
+
+                <br/>
+                <p>Our team will contact you soon.</p>
+                <p>Regards,<br/>HealthyWeb Team</p>
+            `
+        });
+
+        res.json({ quote, msg: 'Quote request submitted & email sent successfully' });
     }
     catch(err){
         res.status(500).json({ message: 'Server Error' });

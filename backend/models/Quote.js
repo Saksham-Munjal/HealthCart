@@ -6,6 +6,7 @@ const quoteSchema = new mongoose.Schema({
     company : { type: String },
     quantity : { type: Number, required: true },
     message : { type: String },
+    phone : {type: Number},
     product:{
         _id: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true},
          name: { type: String, required: true },
