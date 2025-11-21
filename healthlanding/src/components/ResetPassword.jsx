@@ -1,27 +1,28 @@
 import React, { useState } from "react";
-import {useNavigate,useParams} from "react-router-dom";
+import {useNavigate,useLocation} from "react-router-dom";
+import api from "../utils/api";
+import { toast } from "react-toastify";
 
 const ResetPassword =()=>{
-    const {token} = useParams();
     const navigate = useNavigate();
     const [password,setPassword] = useState("");
-    const [loading, setLoading] = useState(false);
+    const location = useLocation();
+
+    const { email } = location.state || {}; 
 
     const handleReset = async (e) =>{
         e.preventDefault();
-        setLoading(true);
-
         
     try {
-      const res = await api.post(`/auth/reset-password/${token}`, { password });
-      toast.success(res.data.message || "Password reset successful!");
-
-      setTimeout(() => navigate("/login"), 1500);
+      const res = await api.post("/auth/reset-password", {
+        email,
+        newPassword : password,
+      });
+      toast.success(res.data.message || "Password updated successful!");
+      navigate("/login");
     } catch (err) {
-      toast.error(err.response?.data?.message || "Invalid or expired link");
+      toast.error(err.response?.data?.message || "Could not update password");
     }
-
-    setLoading(false);
   };
     
   return (
@@ -43,10 +44,9 @@ const ResetPassword =()=>{
 
           <button
             type="submit"
-            disabled={loading}
             className="w-full bg-green-600 text-white py-3 rounded-md hover:bg-green-700 disabled:opacity-50"
           >
-            {loading ? "Updating..." : "Update Password"}
+            Reset Password
           </button>
         </form>
       </div>

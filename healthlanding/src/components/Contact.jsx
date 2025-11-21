@@ -80,7 +80,7 @@ function Contact() {
 
             <div className="flex items-center gap-4">
               <Phone className="w-6 h-6 text-green-600" />
-              <p className="dark:text-gray-300">+91 98765 43210</p>
+              <p className="dark:text-gray-300">+91 63975 50775</p>
             </div>
 
             <div className="flex items-center gap-4">
@@ -96,7 +96,7 @@ function Contact() {
             {/* CTA BUTTONS */}
             <div className="flex flex-col gap-3 mt-6">
               <a
-                href="tel:+919876543210"
+                href="tel:+91 6397550775"
                 className="bg-green-600 text-white py-3 rounded-lg text-center hover:bg-green-700 transition"
               >
                 Call Now
@@ -110,7 +110,7 @@ function Contact() {
               </a>
 
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/916397550775"
                 target="_blank"
                 className="flex items-center justify-center gap-2 bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition"
               >

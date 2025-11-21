@@ -3,6 +3,7 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');  
+const transporter = require("../utils/mailer");
 
 // Register Route
 router.post('/register', async (req, res) => {
@@ -111,58 +112,74 @@ router.post('/forgot-password', async (req, res) => {
     if (!user) {
       return res.status(400).json({ message: "User is  not found with this email" });
     }
-    const resetToken = jwt.sign(
-      { id: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "15m" }
-    );
+    const otp = Math.floor(100000 + Math.random() * 900000);
 
-    user.resetToken = resetToken;
-    user.resetTokenExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
+    user.otp = otp;
+    user.otpExpire = Date.now() + 10 * 60 * 1000;
     await user.save();
-    console.log("PASSWORD RESET LINK:");
-    console.log(`http://localhost:5173/reset-password/${resetToken}`);
+    
+    
+    await transporter.sendMail({
+      from: "HealthyCart <saksham244001@gmail.com>",
+      to: email,
+      subject: "Password Reset OTP",
+      text: `Your OTP is: ${otp}`,
+      html: `<h2>Your OTP: <b>${otp}</b></h2><p>Valid for 10 minutes.</p>`
+    });
 
-    res.json({ message: "Password reset link sent to your email (simulated)" });
+    res.json({ message: "OTP sent successfully" });
 
-  } catch (error) {
-    console.error("Forgot Password Error:", error.message);
-    res.status(500).json({ message: "Server error" });
+    } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server Error" });
   }
 });
 
 
-router.post('/reset-password/:token', async(req,res) =>
+router.post('/verify-otp', async(req,res) =>
 {
   try{
-    const resetToken = req.params.token;
-    const {password} = req.body;
+    const{email , otp } = req.body;
     
-    if (!password || password.length < 6) {
-      return res.status(400).json({ message: "Password must be at least 6 characters long" });
-    }
-    let decoded;
-    try {
-      decoded = jwt.verify(resetToken, process.env.JWT_SECRET);
-    } catch (err) {
-      return res.status(400).json({ message: "Invalid or expired token" });
-    }
-    
-    const user = await User.findById(decoded.id);
+    const user = await User.findOne({email});
+    if (!user) return res.status(400).json({ message: "User not found" });
 
-    if (!user || user.resetToken !== resetToken || user.resetTokenExpire < Date.now()) {
-      return res.status(400).json({ message: "Token expired or invalid" });
+    
+    if (user.otp !== otp) {
+      return res.status(400).json({ message: "Invalid OTP" });
     }
-    user.password = password;
-    user.resetToken = undefined;
-    user.resetTokenExpire = undefined;
+
+    if (user.otpExpire < Date.now()) {
+      return res.status(400).json({ message: "OTP expired" });
+    }
+    user.otp=null;
     await user.save();
     
-     res.json({ message: "Password reset successful" });
+     
+    res.json({ message: "OTP Verified" });
+  } catch (err) {
+    res.status(500).json({ message: "Server Error" });
+  }
+});
 
-  } catch (error) {
-    console.error("Reset Password Error:", error.message);
-    res.status(500).json({ message: "Server error" });
+router.post("/reset-password", async(req , res) => {
+  try{
+    const {email,newPassword} = req.body;
+
+    if(newPassword.length <6){
+      return res.status(400).json({message: "Password must be 6 characters long" })
+    }
+    const user= await User.findOne({email});
+    if(!user){
+      return res.status(400).json({message : "User not found"});
+    }
+    user.password = newPassword;
+    await user.save();
+    
+    res.json({message: "Password reset successful"});
+  }
+  catch(error){
+    res.status(500).json({message: "Server error"});
   }
 });
   

@@ -26,9 +26,8 @@ const userSchema = new mongoose.Schema({
     enum: ['user', 'admin'],
     default: 'user'
   },
-  resetToken: { type: String },
-resetTokenExpire: { type: Date },
-  // No email field – username only for auth
+  otp: { type: String },
+otpExpire: { type: Date },
 }, { timestamps: true });
 
 // Password hash before save
