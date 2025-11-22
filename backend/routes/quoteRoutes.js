@@ -32,6 +32,9 @@ router.post('/', auth, async (req, res) => {
         let emailHTML = "";
 
         if(isBulk){
+            const productsListHtml = (req.body.products || []).map(p => {
+                return `<li>${p.name || "N/A"} — Qty: ${p.quantity || "N/A"}</li>`;
+           }).join("");
             emailHTML = `
         <h2>Hi ${req.body.name},</h2>
         <p>Your <strong>bulk order request</strong> has been received successfully.</p>
@@ -41,6 +44,11 @@ router.post('/', auth, async (req, res) => {
         <p><strong>Quantity:</strong> ${req.body.quantity}</p>
         <p><strong>Phone:</strong> ${req.body.phone || "N/A"}</p>
         <p><strong>Message:</strong> ${req.body.message || "No message provided"}</p>
+
+        <h4>Products:</h4>
+    <ul>
+      ${productsListHtml || "<li>No products provided</li>"}
+    </ul>
 
         <br/>
         <p>Our team will contact you soon with pricing & order confirmation.</p>
