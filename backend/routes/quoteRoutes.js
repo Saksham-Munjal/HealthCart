@@ -8,32 +8,80 @@ router.post('/', auth, async (req, res) => {
     try{
         console.log('Received Quote Request:', req.body);
 
+        const isBulk = req.body.type === "bulk";
+        
+        if(isBulk && req.body.products){
+            req.body.products = req.body.products.map(p => ({
+                _id : p.productId,
+                name: p.name,
+                quantity: p.quantity
+            }));
+        }
+         if (!isBulk && req.body.product) {
+            req.body.products = [{
+                _id: req.body.product._id,
+                name: req.body.product.name,
+                quantity: req.body.quantity
+            }];
+            delete req.body.product;
+            delete req.body.quantity;
+        }
         const quote = new Quote(req.body);
         await quote.save();
+
+        let emailHTML = "";
+
+        if(isBulk){
+            emailHTML = `
+        <h2>Hi ${req.body.name},</h2>
+        <p>Your <strong>bulk order request</strong> has been received successfully.</p>
+
+        <h3>Bulk Order Details:</h3>
+        <p><strong>Company:</strong> ${req.body.company || "N/A"}</p>
+        <p><strong>Quantity:</strong> ${req.body.quantity}</p>
+        <p><strong>Phone:</strong> ${req.body.phone || "N/A"}</p>
+        <p><strong>Message:</strong> ${req.body.message || "No message provided"}</p>
+
+        <br/>
+        <p>Our team will contact you soon with pricing & order confirmation.</p>
+        <p>Regards,<br/>HealthyWeb Team</p>
+      `;
+        }else{
+             const productName =
+        typeof req.body.product === "string"
+          ? req.body.product
+          : req.body.product?.name || "N/A";
+
+      emailHTML = `
+        <h2>Hi ${req.body.name},</h2>
+        <p>Your <strong>quote request</strong> has been received successfully.</p>
+
+        <h3>Quote Details:</h3>
+        <p><strong>Product:</strong> ${productName}</p>
+        <p><strong>Quantity:</strong> ${req.body.quantity}</p>
+        <p><strong>Message:</strong> ${req.body.message || "No message provided"}</p>
+
+        <br/>
+        <p>Our team will contact you soon.</p>
+        <p>Regards,<br/>HealthyWeb Team</p>
+      `;
+        }
 
         await transporter.sendMail({
             from: "HealthyWeb <munjalsaksham18@gmail.com>",
             to: req.body.email, 
-            subject: "Quote Request Received",
-            html: `
-                <h2>Hi ${req.body.name},</h2>
-                <p>Your quote request has been received successfully.</p>
-
-                <h3>Quote Details:</h3>
-                <p><strong>Product:</strong> ${req.body.product?.name}</p>
-                <p><strong>Quantity:</strong> ${req.body.quantity}</p>
-                <p><strong>Message:</strong> ${req.body.message}</p>
-
-                <br/>
-                <p>Our team will contact you soon.</p>
-                <p>Regards,<br/>HealthyWeb Team</p>
-            `
+            subject: isBulk ? "Bulk Order Request Received" : "Quote Request Received",
+            html: emailHTML,
         });
 
         res.json({ quote, msg: 'Quote request submitted & email sent successfully' });
     }
     catch(err){
-        res.status(500).json({ message: 'Server Error' });
+      console.error("Error creating quote:", err);
+    return res.status(err.statusCode || 500).json({
+        message: err.message || 'Server Error',
+        stack: err.stack
+    });
     }
 });
 
