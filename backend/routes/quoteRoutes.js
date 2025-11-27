@@ -41,7 +41,7 @@ router.post('/', auth, async (req, res) => {
 
         <h3>Bulk Order Details:</h3>
         <p><strong>Company:</strong> ${req.body.company || "N/A"}</p>
-        <p><strong>Quantity:</strong> ${req.body.quantity}</p>
+        
         <p><strong>Phone:</strong> ${req.body.phone || "N/A"}</p>
         <p><strong>Message:</strong> ${req.body.message || "No message provided"}</p>
 
