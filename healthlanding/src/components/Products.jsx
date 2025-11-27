@@ -59,7 +59,7 @@ const Products = () => {
             {product.description || "High-quality product available for bulk orders."}
           </p>
                 <p className="text-green-600 font-semibold text-xl mt-3">
-                  ${product.price}
+                  ₹{product.price}
                   </p>
                   </div>
 

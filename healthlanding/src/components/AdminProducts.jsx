@@ -162,7 +162,7 @@ function AdminProducts() {
                   {product.description}
                 </p>
                 <p className="text-lg font-bold text-green-600 mb-4">
-                  ${product.price}
+                  ₹{product.price}
                 </p>
                 <button
                   onClick={() => handleDeleteProduct(product._id)}
