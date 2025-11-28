@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Mail, Phone, MapPin, Send, MessageCircle,  } from "lucide-react";
 import { toast } from "react-toastify";
+import api from "../utils/api";
 
 function Contact() {
   const [form, setForm] = useState({
@@ -13,9 +14,18 @@ function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast.success("Message sent successfully");
+    try{
+       const res = await api.post("/contact", form);
+      toast.success("Message sent successfully");
+      setForm({ name: "", email: "", message: "" });
+    }
+    catch(err){
+      toast.error(err.response?.data?.msg || "Failed to send message");
+    }
+
+    
   };
 
   return (
