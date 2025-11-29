@@ -43,15 +43,15 @@ const Products = () => {
         <h2 className="text-3xl font-bold text-center mb-12 dark:text-white">Featured Products</h2>
         <div className="space-y-8">
           {products.map((product) => (
-            <div key={product._id} className="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md hover:shadow-lg transition border border-gray-200 dark:border-gray-700 flex gap-5">
+            <div key={product._id} className="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md hover:shadow-lg transition border border-gray-200 dark:border-gray-700 flex flex-col md:flex-row gap-5">
               <img 
                 src={product.image} 
                 alt={product.name} 
-                className="w-48 h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition duration-300" 
+                className="w-full md:w-48 h-48 object-cover rounded-lg cursor-pointer hover:scale-105 transition duration-300" 
                 onClick={() => handleImageClick(product)}  
                 onError={(e) => { e.target.src = 'https://via.placeholder.com/300x200?text=Image+Not+Found'; }}
               />
-              <div className="flex-1 ">
+              <div className="flex-1 w-full ">
                 <div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white cursor-pointer hover:text-green-600">
                   {product.name}</h3>
@@ -63,7 +63,7 @@ const Products = () => {
                   </p>
                   </div>
 
-              <div className="flex gap-2 mt-4">
+              <div className="flex flex-col sm:flex-row gap-2 mt-4">
                 <button
                   onClick={() => handleRequestQuote(product)}
                   className="mt-4 w-full sm:w-auto bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">

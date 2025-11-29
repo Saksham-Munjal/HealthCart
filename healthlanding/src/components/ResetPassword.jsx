@@ -57,14 +57,15 @@ const ResetPassword =()=>{
                         </button>
                         </span>
           
-        
-        </form>
-          <button
+           <button
             type="submit"
             className="w-full bg-green-600 text-white py-3 rounded-md hover:bg-green-700 disabled:opacity-50"
           >
             Reset Password
           </button>
+        
+        </form>
+         
         </div>
       </div>
     </div>

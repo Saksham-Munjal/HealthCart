@@ -70,20 +70,20 @@ const ProductDetail = () => {
           ← Back to Products
         </button>
 
-        <div className="bg-white dark:bg-gray-700 rounded-xl shadow-md overflow-hidden">
-     
+        <div className="bg-white dark:bg-gray-700 rounded-xl shadow-md overflow-hidden  flex flex-col md:flex-row gap-6 p-6">
+
           <div
             ref={zoomRef}
             onMouseMove={isHovering ? handleMouseMove : null}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className="w-full md:w-1/2 border border-green-200 dark:border-gray-600 rounded-md shadow-lg overflow-hidden bg-cover mx-auto"
+            className="w-full md:w-1/2 border border-green-200 dark:border-gray-600 rounded-md shadow-lg overflow-hidden bg-cover "
             style={{
               backgroundImage: `url(${product.image})`,
               backgroundSize: isHovering ? '200%' : 'cover',
               backgroundPosition: backgroundPosition,
               transition: 'background-size 0.3s ease, background-position 0.1s ease',
-              height: '400px', 
+              height: '350px', 
             }}
           >
             <img
@@ -91,7 +91,7 @@ const ProductDetail = () => {
               alt={product.name}
               className="w-full h-full opacity-0"
             />
-          </div>
+          </div>  
 
           {/* Product Info */}
           <div className="p-8">
@@ -104,7 +104,7 @@ const ProductDetail = () => {
           </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 mt-2">
+            <div className="flex flex-wrap gap-3 mt-4">
               <button
             onClick={()=> addToCart(product)}
              className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition"
@@ -121,7 +121,7 @@ const ProductDetail = () => {
 
               <button
                 onClick={handleRequestQuote}
-                className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 font-medium"
+                className="bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-800 transition duration-300 font-medium w-full sm:w-auto"
               >
                 Request Quote
               </button>
@@ -130,7 +130,8 @@ const ProductDetail = () => {
               onClick={()=>
                 navigate("/bulk-order", {state: {product} })
               }
-              className="flex-1 bg-red-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 font-medium ">
+              className="bg-red-600 text-white py-3 px-5 rounded-lg hover:bg-red-700 transition 
+                           w-full sm:w-auto">
                 Bulk Order
               </button>
             </div>

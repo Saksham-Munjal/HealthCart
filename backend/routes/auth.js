@@ -164,6 +164,7 @@ router.post('/verify-otp', async(req,res) =>
 
 router.post("/reset-password", async(req , res) => {
   try{
+    console.log("Reset Password Request Body:", req.body); // Debug log 
     const {email,newPassword} = req.body;
 
     if(newPassword.length <6){
