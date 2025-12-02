@@ -20,6 +20,7 @@ router.post('/', auth, async (req, res) => {
             total,
         });
         await order.save();
+        
         res.json({ order, msg: 'Order placed successfully' });
     }catch(err){
         res.status(500).json({ message: 'Server Error' });

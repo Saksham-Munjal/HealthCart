@@ -7,7 +7,7 @@ const Hero = () => (
     <div className=" bg-linear-to-br from-green-400 to-green-700 text-white py-28 px-6 text-center relative z-10">
       <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight ">
         Elevate Your Wellness with
-        <span className="text-yellow-300 drop-shadow-lg">HealthCart</span>
+        <span className=" ml-2 text-yellow-300 drop-shadow-lg">HealthCart</span>
       </h1>
       <p className="text-lg md:text-2xl mt-6 opacity-90 max-w-2xl mx-auto">
         Your one-stop shop for premium health and wellness products. 

@@ -4,9 +4,7 @@ const User = require('../models/User');
 
 const auth = async (req, res, next) => {
   try {
-
-    const token = req.cookies?.token;
-
+    const token = req.cookies.token;
     if (!token) {
       return res.status(401).json({ msg: 'No token found in cookies, authorization denied' });
     }

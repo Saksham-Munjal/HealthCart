@@ -27,7 +27,7 @@ const Cart = () => {
     toast.info('Item removed from cart');
   };
 
-  const handleCheckout = () => {
+  const handleCheckout =async () => {
     if(cart.length === 0) {
       toast.warn('Your cart is empty !');
       return;
@@ -36,7 +36,7 @@ const Cart = () => {
     const total = cart.reduce((sum, item) => sum + item.price, 0);
 
 
-    const response =  axios.post(
+    const response = await axios.post(
       "http://localhost:8080/api/orders",
       {
         items: cart.map((item) => ({
