@@ -55,3 +55,7 @@ You can run the backend with:
 node index.js
 # or
 npm start
+
+## 📘 Project Documentation
+
+👉 [View Full Documentation](./documentation/HealthCart%20Documentation%20-%20Google%20Docs%20(1).pdf
