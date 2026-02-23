@@ -16,45 +16,108 @@ Make sure you have the following installed:
 
 ---
 
-## Setup Instructions
-
-### 1. Clone the repository
-
-```bash
+🚀 Local Development Setup
+1️⃣ Clone Repository
 git clone https://github.com/Jabsz-Gaming-Studios-LLP/HealthEcom.git
 cd HealthEcom
-
-2. Backend Setup (Express + MongoDB)
-
+🛠 Backend Setup (Express + MongoDB)
+Step 1: Navigate to backend
 cd backend
-
-# Install dependencies
+Step 2: Install dependencies
 npm install
+Step 3: Create .env file inside backend/
 
-# Start the backend server
+Create a file named .env and add:
+
+PORT=8080
+MONGO_URI=mongodb://127.0.0.1:27017/healthlanding_page_db
+JWT_SECRET=your_secure_random_secret_here
+
+⚠️ Do NOT commit .env file to GitHub.
+
+Step 4: Ensure MongoDB is running
+
+Windows:
+
+Open Services
+
+Check “MongoDB Server”
+
+Status should be Running
+
+Step 5: Start backend
+npm run dev
+
+or
+
 npm start
 
+Backend runs on:
 
-3. Frontend Setup (React)
+http://localhost:8080
+
+Test:
+
+http://localhost:8080
+💻 Frontend Setup (React)
+Step 1: Navigate to frontend
 cd ../healthlanding
-
-# Install dependencies
+Step 2: Install dependencies
 npm install
+Step 3: Start development server
+npm run dev
 
-# Start the frontend development server
-npm start
+Frontend runs on:
 
-Build for Production
+http://localhost:5173
+🗄 MongoDB Setup (Local)
+Connect via Compass
+
+Connection String:
+
+mongodb://127.0.0.1:27017
+
+Database Name:
+
+healthlanding_page_db
+
+Collections used:
+
+users
+
+products
+
+orders
+
+quotes
+
+contacts
+
+🌐 Available API Routes
+/api/auth
+/api/products
+/api/orders
+/api/users
+/api/quotes
+/api/contact
+
+Example:
+
+GET http://localhost:8080/api/products
+🏗 Production Build
 Frontend
+cd healthlanding
 npm run build
-
 Backend
+cd backend
+node server.js
+🔐 Environment Variables
 
-You can run the backend with:
+Create .env.example inside backend:
 
-node index.js
-# or
-npm start
+PORT=8080
+MONGO_URI=mongodb://127.0.0.1:27017/healthlanding_page_db
+JWT_SECRET=your_secret_here
 
 ## 📘 Project Documentation
 
